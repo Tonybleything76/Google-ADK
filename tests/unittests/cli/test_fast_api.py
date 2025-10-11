@@ -295,14 +295,14 @@ def mock_session_service():
       """Append an event to a session."""
       # Update session state if event has state_delta
       if event.actions and event.actions.state_delta:
-        session["state"].update(event.actions.state_delta)
+        session.state.update(event.actions.state_delta)
 
       # Add event to session events
-      session["events"].append(event.model_dump())
+      session.events.append(event.model_dump())
 
       # Update the session in storage
-      session_data[session["app_name"]][session["user_id"]][
-          session["id"]
+      session_data[session.app_name][session.user_id][
+          session.id
       ] = session
 
       return event
