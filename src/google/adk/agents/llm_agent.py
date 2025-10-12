@@ -509,60 +509,6 @@ class LlmAgent(BaseAgent):
     return resolved_tools
 
   @property
-  def canonical_before_model_callbacks(
-      self,
-  ) -> list[_SingleBeforeModelCallback]:
-    """The resolved self.before_model_callback field as a list of _SingleBeforeModelCallback.
-
-    This method is only for use by Agent Development Kit.
-    """
-    if not self.before_model_callback:
-      return []
-    if isinstance(self.before_model_callback, list):
-      return self.before_model_callback
-    return [self.before_model_callback]
-
-  @property
-  def canonical_after_model_callbacks(self) -> list[_SingleAfterModelCallback]:
-    """The resolved self.after_model_callback field as a list of _SingleAfterModelCallback.
-
-    This method is only for use by Agent Development Kit.
-    """
-    if not self.after_model_callback:
-      return []
-    if isinstance(self.after_model_callback, list):
-      return self.after_model_callback
-    return [self.after_model_callback]
-
-  @property
-  def canonical_before_tool_callbacks(
-      self,
-  ) -> list[BeforeToolCallback]:
-    """The resolved self.before_tool_callback field as a list of BeforeToolCallback.
-
-    This method is only for use by Agent Development Kit.
-    """
-    if not self.before_tool_callback:
-      return []
-    if isinstance(self.before_tool_callback, list):
-      return self.before_tool_callback
-    return [self.before_tool_callback]
-
-  @property
-  def canonical_after_tool_callbacks(
-      self,
-  ) -> list[AfterToolCallback]:
-    """The resolved self.after_tool_callback field as a list of AfterToolCallback.
-
-    This method is only for use by Agent Development Kit.
-    """
-    if not self.after_tool_callback:
-      return []
-    if isinstance(self.after_tool_callback, list):
-      return self.after_tool_callback
-    return [self.after_tool_callback]
-
-  @property
   def _llm_flow(self) -> BaseLlmFlow:
     if (
         self.disallow_transfer_to_parent
