@@ -217,7 +217,7 @@ class RestApiTool(BaseTool):
       auth_credential = AuthCredential.model_validate_json(auth_credential)
     self.auth_credential = auth_credential
 
-  def set_default_headers(self, headers: Dict[str, str]):
+  def set_default_headers(self, headers: dict[str, str]):
     """Sets default headers that are merged into every request."""
     self._default_headers = dict(headers)
 
