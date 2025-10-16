@@ -128,7 +128,7 @@ class RestApiTool(BaseTool):
         else operation
     )
     self.auth_credential, self.auth_scheme = None, None
-    self._default_headers: Dict[str, str] = {}
+    self._default_headers: dict[str, str] = {}
 
     self.configure_auth_credential(auth_credential)
     self.configure_auth_scheme(auth_scheme)
