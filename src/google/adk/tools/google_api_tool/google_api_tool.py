@@ -39,6 +39,7 @@ class GoogleApiTool(BaseTool):
       client_id: Optional[str] = None,
       client_secret: Optional[str] = None,
       service_account: Optional[ServiceAccount] = None,
+      additional_headers: Optional[dict[str, str]] = None,
   ):
     super().__init__(
         name=rest_api_tool.name,
@@ -46,9 +47,10 @@ class GoogleApiTool(BaseTool):
         is_long_running=rest_api_tool.is_long_running,
     )
     self._rest_api_tool = rest_api_tool
+    self._rest_api_tool.set_default_headers(additional_headers or {})
     if service_account is not None:
       self.configure_sa_auth(service_account)
-    else:
+    elif client_id is not None and client_secret is not None:
       self.configure_auth(client_id, client_secret)
 
   @override
