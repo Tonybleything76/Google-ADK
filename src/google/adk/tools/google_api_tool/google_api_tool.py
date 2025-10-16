@@ -39,7 +39,7 @@ class GoogleApiTool(BaseTool):
       client_id: Optional[str] = None,
       client_secret: Optional[str] = None,
       service_account: Optional[ServiceAccount] = None,
-      additional_headers: Optional[Dict[str, str]] = None,
+      additional_headers: Optional[dict[str, str]] = None,
   ):
     super().__init__(
         name=rest_api_tool.name,
